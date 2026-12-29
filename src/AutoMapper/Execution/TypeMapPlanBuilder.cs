@@ -120,6 +120,10 @@ public ref struct TypeMapPlanBuilder(IGlobalConfiguration configuration, TypeMap
                 foreach (var derivedTypeMap in configuration.GetIncludedTypeMaps(memberTypeMap))
                 {
                     derivedTypeMap.PreserveReferences = true;
+                    if (derivedTypeMap.MaxDepth == 0)
+                    {
+                        derivedTypeMap.MaxDepth = memberTypeMap.MaxDepth;
+                    }
                     Trace(typeMap, derivedTypeMap, memberMap);
                 }
             }
