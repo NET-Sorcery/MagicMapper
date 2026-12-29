@@ -15,7 +15,8 @@ public class LocalDbContextTests
 #else
 #error Add the target framework to this test.
 #endif
-        context.Database.GetDbConnection().Database.ShouldBe($"{context.GetType()}_{targetFramework}");
+        context.Database.GetDbConnection().Database.ShouldBe(LocalDbContext.GetDatabaseName(context.GetType()));
+        LocalDbContext.TargetFramework.ShouldBe(targetFramework);
     }
 
     [Fact]
@@ -26,7 +27,9 @@ public class LocalDbContextTests
 
         foreach (var contextType in contextTypes)
         {
-            $"{contextType}_{LocalDbContext.TargetFramework}".Length.ShouldBeLessThanOrEqualTo(123);
+            LocalDbContext.GetDatabaseName(contextType).Length.ShouldBeLessThanOrEqualTo(128);
         }
+
+        contextTypes.Select(LocalDbContext.GetDatabaseName).Distinct().Count().ShouldBe(contextTypes.Count());
     }
 }
