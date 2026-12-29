@@ -4,6 +4,7 @@ scripts/
 artifacts/
 .dotnet
 TestResults/
+StrykerOutput/
 *.suo
 *.user
 bin
