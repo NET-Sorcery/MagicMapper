@@ -1,5 +1,6 @@
 namespace AutoMapper;
 
+using System.Runtime.CompilerServices;
 using IObjectMappingOperationOptions = IMappingOperationOptions<object, object>;
 using Factory = Func<Type, object>;
 public interface IMapperBase
@@ -192,6 +193,10 @@ public sealed class Mapper : IMapper, IInternalRuntimeMapper
     private TDestination MapCore<TSource, TDestination>(
         TSource source, TDestination destination, ResolutionContext context, Type sourceType = null, Type destinationType = null, MemberMap memberMap = null)
     {
+        if (!RuntimeHelpers.TryEnsureSufficientExecutionStack())
+        {
+            throw new InsufficientExecutionStackException();
+        }
         TypePair requestedTypes = new(typeof(TSource), typeof(TDestination));
         TypePair runtimeTypes = new(source?.GetType() ?? sourceType ?? typeof(TSource), destination?.GetType() ?? destinationType ?? typeof(TDestination));
         MapRequest mapRequest = new(requestedTypes, runtimeTypes, memberMap);
